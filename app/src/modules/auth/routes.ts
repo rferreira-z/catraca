@@ -1,10 +1,9 @@
 /**
- * Rotas de conta (F02, arquitetura §8): `/signup`, `/login`, `/logout` e o placeholder de `/org`
- * (F03 substitui o conteúdo de "Meus eventos").
+ * Rotas de conta (F02, arquitetura §8): `/signup`, `/login`, `/logout`.
+ * A área do organizador (`/org`, "Meus eventos") é de F03 (`modules/events/routes.ts`).
  */
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { html, sendPage } from '../../lib/html.js';
-import { requireOrganizer } from './guards.js';
 import { clearSessionCookie, SESSION_COOKIE, setSessionCookie } from './plugin.js';
 import {
   authenticate,
@@ -124,13 +123,4 @@ export default async function authRoutes(app: FastifyInstance): Promise<void> {
     clearSessionCookie(reply);
     return reply.redirect('/', 303);
   });
-
-  // Placeholder da área do organizador: F03 substitui pelo conteúdo real de "Meus eventos".
-  app.get('/org', { preHandler: requireOrganizer }, async (request, reply) =>
-    sendPage(reply, {
-      title: 'Meus eventos',
-      user: request.user,
-      body: html`<h1>Meus eventos</h1><p>Você ainda não tem eventos.</p>`,
-    }),
-  );
 }

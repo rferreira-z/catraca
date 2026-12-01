@@ -6,6 +6,7 @@ import type { Pool } from './db/pool.js';
 import { html, sendPage } from './lib/html.js';
 import authSession from './modules/auth/plugin.js';
 import authRoutes from './modules/auth/routes.js';
+import eventsRoutes from './modules/events/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -51,6 +52,7 @@ export function buildApp({ config, pool, logger = false }: AppDeps): FastifyInst
 
   // --- módulos das features (registrados por F02…F07) ---
   app.register(authRoutes);
+  app.register(eventsRoutes);
 
   app.setNotFoundHandler((request, reply) =>
     sendPage(reply, {
