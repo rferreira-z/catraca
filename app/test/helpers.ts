@@ -52,20 +52,45 @@ export function cookieFrom(setCookie: string | string[] | undefined): string {
   return list.map((c) => c.split(';')[0]).join('; ');
 }
 
-/**
- * Faz login por `POST /login` e devolve o header `cookie` da sessão.
- * Depende das rotas de F02; antes disso lança erro.
- */
-export async function loginAs(app: FastifyInstance, email: string, password: string): Promise<string> {
-  const res = await app.inject({
+/** Envia um formulário `application/x-www-form-urlencoded` (com `cookie` opcional). */
+export function postForm(app: FastifyInstance, url: string, fields: Record<string, string>, cookie?: string) {
+  return app.inject({
     method: 'POST',
-    url: '/login',
-    payload: { email, password },
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    url,
+    payload: new URLSearchParams(fields).toString(),
+    headers: { 'content-type': 'application/x-www-form-urlencoded', ...(cookie ? { cookie } : {}) },
   });
+}
+
+/** Faz login por `POST /login` (F02) e devolve o header `cookie` da sessão. Lança erro se o login falhar. */
+export async function loginAs(app: FastifyInstance, email: string, password: string): Promise<string> {
+  const res = await postForm(app, '/login', { email, password });
   const cookie = cookieFrom(res.headers['set-cookie']);
   if (res.statusCode !== 303 || !cookie.includes('sid=')) {
     throw new Error(`loginAs(${email}) falhou: HTTP ${res.statusCode}`);
+  }
+  return cookie;
+}
+
+export interface SignupFields {
+  name?: string;
+  email: string;
+  password?: string;
+}
+
+/**
+ * Cria uma conta de participante por `POST /signup` (F02) e devolve o header `cookie` da sessão já aberta.
+ * Padrões: nome "Participante Teste", senha "segredo1".
+ */
+export async function signupAs(app: FastifyInstance, fields: SignupFields): Promise<string> {
+  const res = await postForm(app, '/signup', {
+    name: fields.name ?? 'Participante Teste',
+    email: fields.email,
+    password: fields.password ?? 'segredo1',
+  });
+  const cookie = cookieFrom(res.headers['set-cookie']);
+  if (res.statusCode !== 303 || !cookie.includes('sid=')) {
+    throw new Error(`signupAs(${fields.email}) falhou: HTTP ${res.statusCode}`);
   }
   return cookie;
 }
