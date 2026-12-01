@@ -10,6 +10,7 @@ import checkinRoutes from './modules/checkin/routes.js';
 import eventsRoutes from './modules/events/routes.js';
 import { createSimulatedGateway, type PaymentGateway } from './modules/sales/gateway.js';
 import storefrontRoutes from './modules/storefront/routes.js';
+import partnerRoutes from './modules/partner/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -53,6 +54,7 @@ export function buildApp({ config, pool, logger = false, gateway }: AppDeps): Fa
   app.register(authRoutes);
   app.register(eventsRoutes);
   app.register(storefrontRoutes); // F04: vitrine `/`, `/events/:id`, compra e `/me/tickets`
+  app.register(partnerRoutes, { prefix: '/api/partner' }); // F05: API de parceiros (JSON, X-Api-Key)
   app.register(checkinRoutes); // F06: check-in e painel na página de gestão
 
   app.setNotFoundHandler((request, reply) =>
