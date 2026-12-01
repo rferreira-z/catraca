@@ -64,13 +64,24 @@ export interface PageOptions {
   status?: number;
 }
 
-/**
- * Links da navbar. Ponto de extensão de F02 (navbar por papel: visitante, participante, organizador).
- */
+const LOGOUT_BUTTON = html`<form method="post" action="/logout" data-testid="nav-logout"><button type="submit">Sair</button></form>`;
+
+/** Links da navbar por papel (F02): sempre "Vitrine"; o resto depende de quem está logado. */
+function navLinks(user: PageUser | null | undefined): SafeHtml {
+  if (!user) {
+    return html`<a href="/login" data-testid="nav-login">Entrar</a><a href="/signup" data-testid="nav-signup">Criar conta</a>`;
+  }
+  const area =
+    user.role === 'organizer'
+      ? html`<a href="/org" data-testid="nav-org">Meus eventos</a>`
+      : html`<a href="/me/tickets" data-testid="nav-tickets">Meus ingressos</a>`;
+  return html`<span class="nav-user" data-testid="nav-user">${user.name}</span>${area}${LOGOUT_BUTTON}`;
+}
+
 export function renderNav(user: PageUser | null | undefined): SafeHtml {
   return html`<nav class="nav">
     <a class="brand" href="/">Catraca</a>
-    <span class="nav-links">${user ? html`<span class="nav-user">${user.name}</span>` : ''}</span>
+    <span class="nav-links"><a href="/" data-testid="nav-storefront">Vitrine</a>${navLinks(user)}</span>
   </nav>`;
 }
 
