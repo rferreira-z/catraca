@@ -163,6 +163,8 @@ Elementos verificáveis recebem `data-testid`.
 As seções da página de gestão são compostas por um registro em `events/management.ts`:
 `registerManagementSection({ order, render(ctx) })`, onde `ctx = { event, organizer, flash }`.
 F06 e F07 registram as suas seções sem editar o HTML de F03.
+Uma seção pode declarar `load(ctx): Promise<unknown>` (assíncrono, roda antes do render); o resultado fica em
+`ctx.data[<id da seção>]`. `sendManagementPage` é assíncrono. (Extensão introduzida pela F06 para o painel.)
 
 ### Vitrine e participante (F04)
 | Rota | Detalhe |
