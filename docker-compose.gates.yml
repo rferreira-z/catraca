@@ -1,0 +1,27 @@
+# Gates: Postgres efêmero (tmpfs) + container de testes. Use `npm run gates`
+# (projeto compose catraca-gates-<hash do caminho do checkout>; sempre derrubado com -v).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  tests:
+    build:
+      context: ./app
+      target: test
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca_test
+    command: sh -c "npm run typecheck && npm test"
