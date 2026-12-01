@@ -7,13 +7,17 @@ import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 import { createPool } from './db/pool.js';
 import { migrate } from './db/migrate.js';
+import { startGatewayWorker } from './modules/sales/worker.js';
 import { runSeed } from './seed.js';
 
 /** Um job de fundo recebe a app (com `app.pool`/`app.config`) e devolve a função que o para. */
 export type BackgroundJob = (app: FastifyInstance) => () => void | Promise<void>;
 
-/** Jobs iniciados após o `listen`. F04 registra aqui o worker do gateway simulado. */
-const BACKGROUND_JOBS: BackgroundJob[] = [];
+/** Jobs iniciados após o `listen`. */
+const BACKGROUND_JOBS: BackgroundJob[] = [
+  // F04: aplica as respostas vencidas do gateway simulado a cada GATEWAY_POLL_MS (padrão 250 ms).
+  (app) => startGatewayWorker({ pool: app.pool, intervalMs: app.config.gatewayPollMs, log: app.log }),
+];
 
 export function startBackgroundJobs(app: FastifyInstance): Array<() => void | Promise<void>> {
   return BACKGROUND_JOBS.map((job) => job(app));
