@@ -5,7 +5,6 @@
 #   scripts/burst.sh <eventId> [n]
 #
 # Variáveis: API (padrão http://localhost:${CATRACA_PORT:-3333}) e KEY (padrão catraca-parceiro-dev-123).
-# A rota POST /api/partner/events/:id/purchases chega com F05.
 set -euo pipefail
 
 if [ $# -lt 1 ] || [ -z "$1" ]; then
