@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "description": "Estado do projeto entre sessões. Atualizado pelo orquestrador a cada mudança de status de feature. Status possíveis: pending, in_progress, in_review, changes_requested, done.",
-  "updatedAt": "2026-12-01T14:21:02.786Z",
+  "updatedAt": "2026-12-01T14:32:11.359Z",
   "prd": "docs/prd.md",
   "architecture": "docs/arquitetura.md",
   "waves": [
@@ -144,7 +144,8 @@
     }
   },
   "finalFlow": {
-    "status": "pending",
-    "evidence": null
+    "status": "passed",
+    "commit": "4ca622e9b389ff8c05f4752996cff3b1d1386cb7",
+    "evidence": "docs/fluxo-final/2026-12-01-1130-fluxo-avaliador.md"
   }
 }
