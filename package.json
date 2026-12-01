@@ -1,0 +1,12 @@
+{
+  "name": "catraca",
+  "private": true,
+  "description": "Catraca — comandos do harness (requer apenas Node.js e Docker)",
+  "scripts": {
+    "up": "bash scripts/up.sh",
+    "down": "bash scripts/down.sh",
+    "gates": "bash scripts/gates.sh",
+    "seed": "bash scripts/seed.sh",
+    "flow": "node scripts/evaluator-flow.mjs"
+  }
+}

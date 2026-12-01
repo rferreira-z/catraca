@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.worktrees/
+.env
+*.jar
+/challenge.txt
+.DS_Store
