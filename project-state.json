@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "description": "Estado do projeto entre sessões. Atualizado pelo orquestrador a cada mudança de status de feature. Status possíveis: pending, in_progress, in_review, changes_requested, done.",
-  "updatedAt": "2026-12-01T12:59:57.689Z",
+  "updatedAt": "2026-12-01T13:08:14.682Z",
   "prd": "docs/prd.md",
   "architecture": "docs/arquitetura.md",
   "waves": [
@@ -68,9 +68,9 @@
       ],
       "dir": "docs/features/F02-contas",
       "branch": "feat/F02-contas",
-      "status": "pending",
-      "pr": null,
-      "latestReport": null
+      "status": "changes_requested",
+      "pr": "https://github.com/rferreira-z/catraca/pull/2",
+      "latestReport": "docs/features/F02-contas/reports/2026-12-01-1007-avaliacao.md"
     },
     "F03": {
       "name": "Eventos do organizador",
