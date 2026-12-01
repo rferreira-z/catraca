@@ -1,25 +1,150 @@
 {
   "project": "catraca",
   "description": "Estado do projeto entre sessões. Atualizado pelo orquestrador a cada mudança de status de feature. Status possíveis: pending, in_progress, in_review, changes_requested, done.",
-  "updatedAt": "2026-12-01T00:00:00-03:00",
+  "updatedAt": "2026-12-01T12:59:57.689Z",
   "prd": "docs/prd.md",
   "architecture": "docs/arquitetura.md",
   "waves": [
-    { "id": "W1", "features": ["F01"], "parallel": false },
-    { "id": "W2", "features": ["F02"], "parallel": false },
-    { "id": "W3", "features": ["F03"], "parallel": false },
-    { "id": "W4", "features": ["F04"], "parallel": false },
-    { "id": "W5", "features": ["F05", "F06"], "parallel": true },
-    { "id": "W6", "features": ["F07"], "parallel": false }
+    {
+      "id": "W1",
+      "features": [
+        "F01"
+      ],
+      "parallel": false
+    },
+    {
+      "id": "W2",
+      "features": [
+        "F02"
+      ],
+      "parallel": false
+    },
+    {
+      "id": "W3",
+      "features": [
+        "F03"
+      ],
+      "parallel": false
+    },
+    {
+      "id": "W4",
+      "features": [
+        "F04"
+      ],
+      "parallel": false
+    },
+    {
+      "id": "W5",
+      "features": [
+        "F05",
+        "F06"
+      ],
+      "parallel": true
+    },
+    {
+      "id": "W6",
+      "features": [
+        "F07"
+      ],
+      "parallel": false
+    }
   ],
   "features": {
-    "F01": { "name": "Plataforma e harness", "wave": "W1", "dependsOn": [], "dir": "docs/features/F01-plataforma", "branch": "feat/F01-plataforma", "status": "pending", "pr": null, "latestReport": null },
-    "F02": { "name": "Contas e acesso", "wave": "W2", "dependsOn": ["F01"], "dir": "docs/features/F02-contas", "branch": "feat/F02-contas", "status": "pending", "pr": null, "latestReport": null },
-    "F03": { "name": "Eventos do organizador", "wave": "W3", "dependsOn": ["F01", "F02"], "dir": "docs/features/F03-eventos", "branch": "feat/F03-eventos", "status": "pending", "pr": null, "latestReport": null },
-    "F04": { "name": "Vitrine e compra", "wave": "W4", "dependsOn": ["F01", "F02", "F03"], "dir": "docs/features/F04-vitrine-compra", "branch": "feat/F04-vitrine-compra", "status": "pending", "pr": null, "latestReport": null },
-    "F05": { "name": "API de parceiros", "wave": "W5", "dependsOn": ["F01", "F03", "F04"], "dir": "docs/features/F05-api-parceiros", "branch": "feat/F05-api-parceiros", "status": "pending", "pr": null, "latestReport": null },
-    "F06": { "name": "Check-in e painel", "wave": "W5", "dependsOn": ["F02", "F03", "F04"], "dir": "docs/features/F06-checkin-painel", "branch": "feat/F06-checkin-painel", "status": "pending", "pr": null, "latestReport": null },
-    "F07": { "name": "Cancelamento", "wave": "W6", "dependsOn": ["F03", "F04", "F05", "F06"], "dir": "docs/features/F07-cancelamento", "branch": "feat/F07-cancelamento", "status": "pending", "pr": null, "latestReport": null }
+    "F01": {
+      "name": "Plataforma e harness",
+      "wave": "W1",
+      "dependsOn": [],
+      "dir": "docs/features/F01-plataforma",
+      "branch": "feat/F01-plataforma",
+      "status": "done",
+      "pr": "https://github.com/rferreira-z/catraca/pull/1",
+      "latestReport": "docs/features/F01-plataforma/reports/2026-12-01-0959-avaliacao.md"
+    },
+    "F02": {
+      "name": "Contas e acesso",
+      "wave": "W2",
+      "dependsOn": [
+        "F01"
+      ],
+      "dir": "docs/features/F02-contas",
+      "branch": "feat/F02-contas",
+      "status": "pending",
+      "pr": null,
+      "latestReport": null
+    },
+    "F03": {
+      "name": "Eventos do organizador",
+      "wave": "W3",
+      "dependsOn": [
+        "F01",
+        "F02"
+      ],
+      "dir": "docs/features/F03-eventos",
+      "branch": "feat/F03-eventos",
+      "status": "pending",
+      "pr": null,
+      "latestReport": null
+    },
+    "F04": {
+      "name": "Vitrine e compra",
+      "wave": "W4",
+      "dependsOn": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "dir": "docs/features/F04-vitrine-compra",
+      "branch": "feat/F04-vitrine-compra",
+      "status": "pending",
+      "pr": null,
+      "latestReport": null
+    },
+    "F05": {
+      "name": "API de parceiros",
+      "wave": "W5",
+      "dependsOn": [
+        "F01",
+        "F03",
+        "F04"
+      ],
+      "dir": "docs/features/F05-api-parceiros",
+      "branch": "feat/F05-api-parceiros",
+      "status": "pending",
+      "pr": null,
+      "latestReport": null
+    },
+    "F06": {
+      "name": "Check-in e painel",
+      "wave": "W5",
+      "dependsOn": [
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "dir": "docs/features/F06-checkin-painel",
+      "branch": "feat/F06-checkin-painel",
+      "status": "pending",
+      "pr": null,
+      "latestReport": null
+    },
+    "F07": {
+      "name": "Cancelamento",
+      "wave": "W6",
+      "dependsOn": [
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "dir": "docs/features/F07-cancelamento",
+      "branch": "feat/F07-cancelamento",
+      "status": "pending",
+      "pr": null,
+      "latestReport": null
+    }
   },
-  "finalFlow": { "status": "pending", "evidence": null }
+  "finalFlow": {
+    "status": "pending",
+    "evidence": null
+  }
 }
