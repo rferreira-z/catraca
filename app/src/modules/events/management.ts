@@ -10,6 +10,9 @@
  *
  * Flash: por padrão a página mostra `ctx.flash` no topo, com `data-testid` = `flash.testid` (ou `flash-error`/`flash-info`).
  * Se `flash.section` for o id de uma seção, o topo não mostra nada e essa seção é responsável por exibi-lo.
+ *
+ * Dados assíncronos (ex.: o painel de F06 consulta o banco): a seção declara `load(ctx)`; `sendManagementPage`
+ * chama todos os `load` antes de renderizar e entrega cada resultado em `ctx.data[id]`. O `render` continua síncrono.
  */
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { formatDateTimeBR } from '../../lib/dates.js';
@@ -37,6 +40,8 @@ export interface ManagementContext {
   request: FastifyRequest;
   /** Formulário de edição re-renderizado após erro de validação (F03). */
   editForm?: { values: EventFormValues; errors: EventFieldErrors };
+  /** Resultado do `load` de cada seção, por id (preenchido por `loadManagementData`/`sendManagementPage`). */
+  data?: Record<string, unknown>;
 }
 
 export interface ManagementSection {
@@ -44,6 +49,8 @@ export interface ManagementSection {
   id: string;
   /** Posição na página (menor primeiro). */
   order: number;
+  /** Opcional: carrega dados (ex.: consultas) antes do render; o resultado fica em `ctx.data[id]`. */
+  load?(ctx: ManagementContext): Promise<unknown>;
   /** HTML da seção (use `html\`...\``), ou `null` para omiti-la neste contexto. */
   render(ctx: ManagementContext): SafeHtml | null | undefined;
 }
@@ -79,18 +86,39 @@ export function renderManagementBody(ctx: ManagementContext): SafeHtml {
     ${rendered.map((s) => html`<section class="mgmt-section" data-section="${s.id}">${s.content}</section>`)}`;
 }
 
-/** Documento HTML completo da página de gestão. */
+/**
+ * Roda o `load` das seções que o têm (em paralelo) e devolve o contexto com `data[id]` preenchido.
+ * Dados já presentes em `ctx.data` são mantidos (quem chama pode pré-carregar).
+ */
+export async function loadManagementData(ctx: ManagementContext): Promise<ManagementContext> {
+  const data: Record<string, unknown> = { ...ctx.data };
+  await Promise.all(
+    listManagementSections()
+      .filter((s) => s.load && !(s.id in data))
+      .map(async (s) => {
+        data[s.id] = await s.load!(ctx);
+      }),
+  );
+  return { ...ctx, data };
+}
+
+/** Documento HTML completo da página de gestão (síncrono: chame `loadManagementData` antes, se precisar dos dados). */
 export function renderManagementPage(ctx: ManagementContext): string {
   return renderPage({ title: ctx.event.name, user: ctx.request.user, body: renderManagementBody(ctx) });
 }
 
-/** Responde com a página de gestão (status padrão 200; 422/409 para erros de regra). */
-export function sendManagementPage(reply: FastifyReply, ctx: ManagementContext, status = 200): FastifyReply {
+/** Carrega os dados das seções e responde com a página de gestão (status padrão 200; 422/409 para erros de regra). */
+export async function sendManagementPage(
+  reply: FastifyReply,
+  ctx: ManagementContext,
+  status = 200,
+): Promise<FastifyReply> {
+  const loaded = await loadManagementData(ctx);
   return sendPage(reply, {
     title: ctx.event.name,
     user: ctx.request.user,
     status,
-    body: renderManagementBody(ctx),
+    body: renderManagementBody(loaded),
   });
 }
 
