@@ -22,7 +22,7 @@ o contrato de dados entre as features.
    - Todos os scripts: `set -euo pipefail`, `cd` para a raiz do repo, respeitam `CATRACA_PROJECT` e `CATRACA_PORT`.
 2. **docker-compose.yml**: `db` (postgres:16-alpine, volume nomeado `pgdata`, healthcheck `pg_isready`, sem
    porta no host) e `app` (build `app/` alvo `runtime`, `ports: "${CATRACA_PORT:-3333}:3000"`, `depends_on: db
-   (service_healthy)`, healthcheck `wget -qO- http://localhost:3000/health`, env com os padrões da arquitetura §6).
+   (service_healthy)`, healthcheck `wget -qO- http://127.0.0.1:3000/health` (127.0.0.1: no alpine `localhost` resolve para ::1), env com os padrões da arquitetura §6).
 3. **docker-compose.gates.yml**: `db` (postgres:16-alpine, tmpfs) e `tests` (build alvo `test`,
    `command: sh -c "npm run typecheck && npm test"`, `DATABASE_URL` apontando para o db de gates).
 4. **Dockerfile** multi-stage (`node:22-alpine`): `deps` (`npm ci`), `build` (`tsc`), `test` (deps + fontes + testes),
