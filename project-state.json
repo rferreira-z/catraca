@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "description": "Estado do projeto entre sessões. Atualizado pelo orquestrador a cada mudança de status de feature. Status possíveis: pending, in_progress, in_review, changes_requested, done.",
-  "updatedAt": "2026-12-01T13:42:48.456Z",
+  "updatedAt": "2026-12-01T13:54:36.366Z",
   "prd": "docs/prd.md",
   "architecture": "docs/arquitetura.md",
   "waves": [
@@ -109,9 +109,9 @@
       ],
       "dir": "docs/features/F05-api-parceiros",
       "branch": "feat/F05-api-parceiros",
-      "status": "pending",
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "pr": "https://github.com/rferreira-z/catraca/pull/5",
+      "latestReport": "docs/features/F05-api-parceiros/reports/2026-12-01-1053-avaliacao.md"
     },
     "F06": {
       "name": "Check-in e painel",
