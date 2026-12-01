@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "description": "Estado do projeto entre sessões. Atualizado pelo orquestrador a cada mudança de status de feature. Status possíveis: pending, in_progress, in_review, changes_requested, done.",
-  "updatedAt": "2026-12-01T13:11:01.716Z",
+  "updatedAt": "2026-12-01T13:23:26.991Z",
   "prd": "docs/prd.md",
   "architecture": "docs/arquitetura.md",
   "waves": [
@@ -81,9 +81,9 @@
       ],
       "dir": "docs/features/F03-eventos",
       "branch": "feat/F03-eventos",
-      "status": "pending",
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "pr": "https://github.com/rferreira-z/catraca/pull/3",
+      "latestReport": "docs/features/F03-eventos/reports/2026-12-01-1022-avaliacao.md"
     },
     "F04": {
       "name": "Vitrine e compra",
