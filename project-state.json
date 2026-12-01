@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "description": "Estado do projeto entre sessões. Atualizado pelo orquestrador a cada mudança de status de feature. Status possíveis: pending, in_progress, in_review, changes_requested, done.",
-  "updatedAt": "2026-12-01T13:54:36.366Z",
+  "updatedAt": "2026-12-01T13:55:39.505Z",
   "prd": "docs/prd.md",
   "architecture": "docs/arquitetura.md",
   "waves": [
@@ -123,9 +123,9 @@
       ],
       "dir": "docs/features/F06-checkin-painel",
       "branch": "feat/F06-checkin-painel",
-      "status": "pending",
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "pr": "https://github.com/rferreira-z/catraca/pull/6",
+      "latestReport": "docs/features/F06-checkin-painel/reports/2026-12-01-1054-avaliacao.md"
     },
     "F07": {
       "name": "Cancelamento",
