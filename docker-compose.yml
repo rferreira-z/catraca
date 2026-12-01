@@ -1,0 +1,42 @@
+# Produto: Postgres + app. Suba com `npm run up` (projeto compose = ${CATRACA_PROJECT:-catraca}).
+# O Postgres não publica porta no host; use `scripts/psql.sh "SQL"`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: ./app
+      target: runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${CATRACA_PORT:-3333}:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-parceiro-dev-123}
+      GATEWAY_DELAY_SCALE: ${GATEWAY_DELAY_SCALE:-1}
+      GATEWAY_POLL_MS: ${GATEWAY_POLL_MS:-250}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  pgdata:

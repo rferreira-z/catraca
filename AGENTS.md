@@ -13,7 +13,7 @@ Leia este arquivo inteiro antes de qualquer ação.
 | `npm run seed` | roda a seed de novo (idempotente) no ambiente que está de pé |
 | `npm run flow` | fluxo do avaliador automatizado contra o produto de pé (disponível a partir de F07) |
 | `scripts/psql.sh "SQL"` | consulta o banco do ambiente que está de pé |
-| `scripts/burst.sh <eventId> [n]` | rajada de n compras simultâneas pela API de parceiros |
+| `scripts/burst.sh <eventId> [n]` | rajada de n compras simultâneas pela API de parceiros (disponível a partir de F04) |
 
 Variáveis opcionais: `CATRACA_PROJECT` (nome do projeto compose, padrão `catraca`) e `CATRACA_PORT` (porta no host,
 padrão `3333`) permitem subir ambientes isolados em paralelo (ex.: avaliador e implementador ao mesmo tempo).
