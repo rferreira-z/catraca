@@ -18,11 +18,12 @@ describe('app', () => {
     expect(res.json()).toEqual({ status: 'ok' });
   });
 
-  it('GET / responde a página placeholder', async () => {
+  it('GET / responde a vitrine (F04 substituiu o placeholder de F01)', async () => {
     const res = await app.inject({ method: 'GET', url: '/' });
     expect(res.statusCode).toBe(200);
     expect(res.headers['content-type']).toContain('text/html');
     expect(res.body).toContain('Catraca');
+    expect(res.body).toContain('<h1>Vitrine</h1>');
   });
 
   it('rota inexistente → 404 em HTML com o layout', async () => {

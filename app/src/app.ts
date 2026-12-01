@@ -7,11 +7,15 @@ import { html, sendPage } from './lib/html.js';
 import authSession from './modules/auth/plugin.js';
 import authRoutes from './modules/auth/routes.js';
 import eventsRoutes from './modules/events/routes.js';
+import { createSimulatedGateway, type PaymentGateway } from './modules/sales/gateway.js';
+import storefrontRoutes from './modules/storefront/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
     pool: Pool;
     config: Config;
+    /** Gateway de pagamento (F04): simulado, com `config.gatewayDelayScale`. Use com `purchaseTicket`. */
+    gateway: PaymentGateway;
   }
 }
 
@@ -20,6 +24,8 @@ export interface AppDeps {
   pool: Pool;
   /** Log de requisições (o servidor liga; os testes deixam desligado). */
   logger?: boolean;
+  /** Gateway de pagamento; padrão: simulado com `config.gatewayDelayScale` (testes podem injetar outro). */
+  gateway?: PaymentGateway;
 }
 
 /**
@@ -27,11 +33,12 @@ export interface AppDeps {
  * Módulos das features são registrados aqui, na ordem:
  * auth (F02) → events (F03) → storefront (F04) → partner (F05) → checkin (F06) → cancellation (F07).
  */
-export function buildApp({ config, pool, logger = false }: AppDeps): FastifyInstance {
+export function buildApp({ config, pool, logger = false, gateway }: AppDeps): FastifyInstance {
   const app = Fastify({ logger });
 
   app.decorate('pool', pool);
   app.decorate('config', config);
+  app.decorate('gateway', gateway ?? createSimulatedGateway({ delayScale: config.gatewayDelayScale }));
 
   app.register(formbody);
   app.register(cookie);
@@ -41,18 +48,10 @@ export function buildApp({ config, pool, logger = false }: AppDeps): FastifyInst
   // O healthcheck do compose bate aqui a cada 2 s: sem log de requisição.
   app.get('/health', { logLevel: 'warn' }, async () => ({ status: 'ok' }));
 
-  // Placeholder: F04 substitui pela vitrine.
-  app.get('/', async (request, reply) =>
-    sendPage(reply, {
-      title: 'Catraca',
-      user: request.user,
-      body: html`<h1>Catraca</h1><p>Venda de ingressos para eventos pequenos.</p>`,
-    }),
-  );
-
   // --- módulos das features (registrados por F02…F07) ---
   app.register(authRoutes);
   app.register(eventsRoutes);
+  app.register(storefrontRoutes); // F04: vitrine `/`, `/events/:id`, compra e `/me/tickets`
 
   app.setNotFoundHandler((request, reply) =>
     sendPage(reply, {

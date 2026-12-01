@@ -13,9 +13,12 @@ export { SEED, SEED_PASSWORD, SEED_USERS } from '../src/seed.js';
 
 let pool: Pool | null = null;
 
-/** Pool único por arquivo de teste (fechado automaticamente em `test/setup.ts`). */
+/**
+ * Pool único por arquivo de teste (fechado automaticamente em `test/setup.ts`). 20 conexões: as rajadas de
+ * compras simultâneas (F04/F05) seguram uma conexão por compra enquanto esperam o lock do evento.
+ */
 export function getTestPool(): Pool {
-  if (!pool) pool = createPool(loadConfig().databaseUrl, 10);
+  if (!pool) pool = createPool(loadConfig().databaseUrl, 20);
   return pool;
 }
 
