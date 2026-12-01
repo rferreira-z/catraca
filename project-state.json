@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "description": "Estado do projeto entre sessões. Atualizado pelo orquestrador a cada mudança de status de feature. Status possíveis: pending, in_progress, in_review, changes_requested, done.",
-  "updatedAt": "2026-12-01T13:55:39.505Z",
+  "updatedAt": "2026-12-01T14:21:02.786Z",
   "prd": "docs/prd.md",
   "architecture": "docs/arquitetura.md",
   "waves": [
@@ -138,9 +138,9 @@
       ],
       "dir": "docs/features/F07-cancelamento",
       "branch": "feat/F07-cancelamento",
-      "status": "pending",
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "pr": "https://github.com/rferreira-z/catraca/pull/7",
+      "latestReport": "docs/features/F07-cancelamento/reports/2026-12-01-1119-avaliacao.md"
     }
   },
   "finalFlow": {
