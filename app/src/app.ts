@@ -6,6 +6,7 @@ import type { Pool } from './db/pool.js';
 import { html, sendPage } from './lib/html.js';
 import authSession from './modules/auth/plugin.js';
 import authRoutes from './modules/auth/routes.js';
+import cancellationRoutes from './modules/cancellation/routes.js';
 import checkinRoutes from './modules/checkin/routes.js';
 import eventsRoutes from './modules/events/routes.js';
 import { createSimulatedGateway, type PaymentGateway } from './modules/sales/gateway.js';
@@ -56,6 +57,7 @@ export function buildApp({ config, pool, logger = false, gateway }: AppDeps): Fa
   app.register(storefrontRoutes); // F04: vitrine `/`, `/events/:id`, compra e `/me/tickets`
   app.register(partnerRoutes, { prefix: '/api/partner' }); // F05: API de parceiros (JSON, X-Api-Key)
   app.register(checkinRoutes); // F06: check-in e painel na página de gestão
+  app.register(cancellationRoutes); // F07: cancelamento (seção e POST /org/events/:id/cancel)
 
   app.setNotFoundHandler((request, reply) =>
     sendPage(reply, {
