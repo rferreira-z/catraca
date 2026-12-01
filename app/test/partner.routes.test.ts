@@ -258,6 +258,16 @@ describe('POST /api/partner/events/:eventId/purchases (P5.2, F05-AC03/AC04)', ()
     const noBody = await app.inject({ method: 'POST', url: `/api/partner/events/${e}/purchases`, headers: H });
     expect(noBody.statusCode).toBe(422);
     expect(noBody.json()).toEqual({ error: 'invalid_request' });
+    // corpo acima do limite do Fastify (413) também é corpo inválido
+    const huge = await api.buy(e, { ...VALID, pad: 'x'.repeat(2 * 1024 * 1024) });
+    expect(huge.statusCode).toBe(422);
+    expect(huge.json()).toEqual({ error: 'invalid_request' });
+  });
+
+  it('corpo JSON válido é aceito com charset no content-type', async () => {
+    const e = await createEvent();
+    const res = await api.buy(e, VALID, { ...H, 'content-type': 'application/json; charset=utf-8' });
+    expect(res.statusCode).toBe(202);
   });
 
   it('evento inexistente, rascunho ou cancelado (corpo válido) → 404 {"error":"event_not_available"}', async () => {
