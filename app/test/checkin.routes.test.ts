@@ -108,7 +108,7 @@ describe('página de gestão: seções de check-in e painel', () => {
     const res = await get(`/org/events/${e}`, a);
     expect(res.statusCode).toBe(200);
     const order = [...res.body.matchAll(/data-section="([^"]+)"/g)].map((m) => m[1]);
-    expect(order).toEqual(['details', 'edit', 'checkin', 'panel']);
+    expect(order).toEqual(['details', 'edit', 'cancel', 'checkin', 'panel']);
     expect(res.body).toContain('<h2>Check-in</h2>');
     expect(res.body).toContain(`action="/org/events/${e}/checkin"`);
     expect(res.body).toMatch(/<input[^>]*name="code"/);
